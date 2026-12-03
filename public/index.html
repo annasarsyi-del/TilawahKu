@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#050b24" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="TilawahKu" />
+  <title>TilawahKu — Al-Qur'an, Qari & Cerita Audio Gratis</title>
+  <link rel="icon" type="image/png" href="assets/icon-512.png" />
+  <link rel="apple-touch-icon" href="assets/icon-512.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Optical SVG Filter for Subtle iOS 26 Liquid Glass Refraction -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+    <defs>
+      <filter id="ios-liquid-lens" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="2" seed="7" result="noise" />
+        <feGaussianBlur in="noise" stdDeviation="2.5" result="smoothNoise" />
+        <feDisplacementMap in="SourceGraphic" in2="smoothNoise" scale="4" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <div class="app-shell" id="appShell">
+    <!-- Living Ambient Refractive Light Orbs (for true Liquid Glass translucency) -->
+    <div class="ambient-light-stage" aria-hidden="true">
+      <div class="aura-orb orb-sapphire"></div>
+      <div class="aura-orb orb-cyan"></div>
+      <div class="aura-orb orb-indigo"></div>
+    </div>
+
+    <!-- Underlying Stage that scales smoothly in 3D when sheets slide up -->
+    <div class="main-stage" id="mainStage">
+      <main class="views-container" id="viewsContainer">
+
+        <!-- ==================== TAB 1: BERANDA ==================== -->
+        <section class="tab-view active" id="view-beranda" aria-label="Beranda">
+          <header class="page-header beranda-header">
+            <h1 class="page-title">Beranda</h1>
+            <div class="header-actions">
+              <button class="lg-icon-btn sapphire-tint" id="btnStats" title="Statistik Tilawah" aria-label="Statistik Tilawah" type="button">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <rect x="4.5" y="12" width="3.4" height="7.5" rx="1.7" fill="currentColor" opacity="0.78"/>
+                  <rect x="10.3" y="5.5" width="3.4" height="14" rx="1.7" fill="currentColor"/>
+                  <rect x="16.1" y="9" width="3.4" height="10.5" rx="1.7" fill="currentColor" opacity="0.88"/>
+                </svg>
+              </button>
+            </div>
+          </header>
+
+          <!-- Highlight Banner (Liquid Glass Card) -->
+          <button class="announce-card lg-surface lg-pressable" id="btnExploreQariBanner" type="button">
+            <div class="lg-orb-icon blue-glow">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
+                <circle cx="9.5" cy="8" r="3.4" fill="currentColor"/>
+                <path d="M3.8 19c0-3 2.6-5.3 5.7-5.3s5.7 2.3 5.7 5.3" fill="currentColor"/>
+                <path d="M17 7.6a4.4 4.4 0 0 1 0 6.2M19.6 5.4a7.6 7.6 0 0 1 0 10.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="announce-text">
+              <div class="announce-title">15 Qari Dunia &amp; Suara Alam</div>
+              <div class="announce-sub">100% Gratis • Semua Fitur Terbuka</div>
+            </div>
+            <div class="lg-chevron-pill">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <path d="M9.5 6.5l5.5 5.5-5.5 5.5" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </button>
+
+          <!-- Hero Baru Diputar -->
+          <div class="recent-hero lg-surface" id="recentHero">
+            <button class="recent-avatar-wrap lg-avatar-ring" id="btnRecentAvatar" type="button" aria-label="Buka profil qari terakhir">
+              <img src="assets/qaris/husary.jpg" alt="Mahmoud Khalil Al-Husary" id="recentQariImg" class="qari-studio-img" />
+            </button>
+            <div class="recent-info">
+              <span class="recent-label">Baru Diputar</span>
+              <h2 class="recent-qari-name" id="recentQariName">Mahmoud Khalil Al-Husary</h2>
+              <p class="recent-surah-hint" id="recentSurahHint">67. Al-Mulk (الملك)</p>
+              <button class="lg-pearl-btn lg-pressable" id="btnResumePlay" type="button">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 4.5l13.5 7.5-13.5 7.5v-15z"/></svg>
+                <span>Lanjut dengar</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Coba Cerita Audio -->
+          <div class="section-block">
+            <div class="section-header">
+              <h2 class="section-title">Coba Cerita Audio</h2>
+            </div>
+            <div class="stories-carousel" id="storiesCarousel"></div>
+          </div>
+
+          <!-- Favorit Anda -->
+          <div class="section-block">
+            <div class="section-header">
+              <h2 class="section-title">
+                <span class="lg-inline-star">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2.5l2.85 5.78 6.38.93-4.61 4.5 1.09 6.35L12 17.06l-5.71 3 1.09-6.35-4.61-4.5 6.38-.93L12 2.5z"/>
+                  </svg>
+                </span>
+                Favorit Anda
+              </h2>
+              <button class="lg-pill-link" data-goto-tab="qari" type="button">Lihat semua</button>
+            </div>
+            <div class="qari-horiz-row" id="berandaFavRow"></div>
+          </div>
+
+          <!-- Pilihan Surah Utama -->
+          <div class="section-block">
+            <div class="section-header">
+              <h2 class="section-title">Surah Pilihan Harian</h2>
+              <button class="lg-pill-link" data-goto-tab="cari" type="button">114 Surah</button>
+            </div>
+            <div class="quick-surah-grid" id="quickSurahGrid"></div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 2: QARI ==================== -->
+        <section class="tab-view" id="view-qari" aria-label="Qari">
+          <header class="page-header">
+            <h1 class="page-title">Qari</h1>
+          </header>
+
+          <div class="search-pill-wrap lg-input-pill">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="2.2"/>
+              <path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+            <input type="search" id="qariSearchInput" class="search-pill-input" placeholder="Cari qari" autocomplete="off" />
+          </div>
+
+          <div id="qariDefaultSections">
+            <!-- Featured Popular Qari Card -->
+            <div class="popular-qari-card lg-surface lg-pressable" id="btnPopularQariCard" role="button" tabindex="0">
+              <div class="popular-trio" id="popularTrio"></div>
+              <div class="popular-card-footer">
+                <div>
+                  <div class="popular-card-title">Qari populer</div>
+                  <div class="popular-card-sub">Bulan ini</div>
+                </div>
+                <div class="lg-chevron-pill">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+                    <path d="M9.5 6.5l5.5 5.5-5.5 5.5" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- Qari Acak Card -->
+            <div class="random-qari-card lg-surface">
+              <div class="lg-orb-icon frost-glow">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <path d="M9.4 9a2.8 2.8 0 0 1 5.3 1.1c0 1.9-2.7 2.3-2.7 4" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
+                  <circle cx="12" cy="17.8" r="1.25" fill="currentColor"/>
+                </svg>
+              </div>
+              <div class="random-q-text">
+                <div class="random-q-title">Qari acak</div>
+                <div class="random-q-sub">Temukan qari baru</div>
+              </div>
+              <button class="lg-pill-btn lg-pressable" id="btnRandomQari" type="button">Coba</button>
+            </div>
+
+            <!-- Favorit Anda -->
+            <div class="section-block">
+              <div class="section-header">
+                <h2 class="section-title">
+                  <span class="lg-inline-star">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 2.5l2.85 5.78 6.38.93-4.61 4.5 1.09 6.35L12 17.06l-5.71 3 1.09-6.35-4.61-4.5 6.38-.93L12 2.5z"/>
+                    </svg>
+                  </span>
+                  Favorit Anda
+                </h2>
+                <button class="lg-pill-link" id="btnSeeAllFavQari" type="button">Lihat semua</button>
+              </div>
+              <div class="qari-horiz-row" id="qariFavRow"></div>
+            </div>
+
+            <!-- Qari Baru -->
+            <div class="section-block">
+              <div class="section-header">
+                <h2 class="section-title">Qari baru</h2>
+                <button class="lg-pill-link" id="btnSeeAllNewQari" type="button">Lihat semua</button>
+              </div>
+              <div class="qari-horiz-row" id="qariNewRow"></div>
+            </div>
+          </div>
+
+          <!-- Semua Qari -->
+          <div class="section-block">
+            <div class="section-header">
+              <h2 class="section-title" id="allQariSectionTitle">Semua Qari Dunia</h2>
+              <span class="lg-badge-pill" id="qariCountBadge">15 Qari</span>
+            </div>
+            <div class="all-qari-list" id="allQariList"></div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 3: DAFTAR PUTAR ==================== -->
+        <section class="tab-view" id="view-playlist" aria-label="Daftar Putar">
+          <header class="page-header">
+            <h1 class="page-title">Daftar Putar</h1>
+            <button class="lg-pill-btn sapphire-pill lg-pressable" id="btnNewPlaylist" type="button">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+              <span>Buat Baru</span>
+            </button>
+          </header>
+
+          <!-- Starred Surahs Card -->
+          <div class="section-block">
+            <div class="playlist-featured-banner lg-surface gold-tint lg-pressable" id="btnOpenSavedSurahs" role="button" tabindex="0">
+              <div class="lg-orb-icon gold-glow">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2.5l2.85 5.78 6.38.93-4.61 4.5 1.09 6.35L12 17.06l-5.71 3 1.09-6.35-4.61-4.5 6.38-.93L12 2.5z"/>
+                </svg>
+              </div>
+              <div class="pf-body">
+                <div class="pf-title">Surah Disukai</div>
+                <div class="pf-sub" id="savedSurahsCount">Surah pilihan favorit Anda</div>
+              </div>
+              <div class="lg-chevron-pill">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                  <path d="M9.5 6.5l5.5 5.5-5.5 5.5" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Custom User Playlists -->
+          <div class="section-block" id="customPlaylistsBlock" style="display:none;">
+            <div class="section-header">
+              <h2 class="section-title">Koleksi Saya</h2>
+            </div>
+            <div class="playlist-cards-grid" id="customPlaylistsGrid"></div>
+          </div>
+
+          <!-- Curated Playlists -->
+          <div class="section-block">
+            <div class="section-header">
+              <h2 class="section-title">Rekomendasi Pilihan</h2>
+            </div>
+            <div class="playlist-cards-grid" id="curatedPlaylistsGrid"></div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 4: PENGATURAN ==================== -->
+        <section class="tab-view" id="view-settings" aria-label="Pengaturan">
+          <header class="page-header">
+            <h1 class="page-title">Pengaturan</h1>
+          </header>
+
+          <div class="free-forever-card lg-surface sapphire-surface">
+            <div class="ff-badge">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+                <path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>TANPA PRO • 100% GRATIS</span>
+            </div>
+            <h3 class="ff-title">Semua Fitur Terbuka Selamanya</h3>
+            <p class="ff-desc">Nikmati seluruh 15 Qari dunia, 114 Surah, Cerita Audio Nabi, Suara Alam (Hujan, Ombak, Malam), Mushaf Terjemahan, dan Pengatur Waktu Tidur tanpa langganan dan tanpa iklan.</p>
+          </div>
+
+          <div class="settings-group lg-surface">
+            <div class="settings-group-label">PEMUTARAN &amp; AUDIO</div>
+            <div class="settings-row">
+              <div>
+                <div class="s-title">Putar Otomatis Surah Berikutnya</div>
+                <div class="s-sub">Lanjut ke surah selanjutnya saat selesai</div>
+              </div>
+              <label class="ios-switch">
+                <input type="checkbox" id="toggleAutoNext" checked />
+                <span class="ios-slider"></span>
+              </label>
+            </div>
+            <div class="settings-row">
+              <div>
+                <div class="s-title">Suara Alam Latar</div>
+                <div class="s-sub">Suasana pendamping tilawah</div>
+              </div>
+              <select id="selectAmbientSetting" class="lg-select"></select>
+            </div>
+            <div class="settings-row">
+              <div>
+                <div class="s-title">Pengatur Waktu Tidur</div>
+                <div class="s-sub" id="sleepTimerStatusText">Tidak aktif</div>
+              </div>
+              <select id="selectSleepSetting" class="lg-select">
+                <option value="0">Mati</option>
+                <option value="15">15 Menit</option>
+                <option value="30">30 Menit</option>
+                <option value="45">45 Menit</option>
+                <option value="60">60 Menit</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="settings-group lg-surface">
+            <div class="settings-group-label">TAMPILAN PEMUTAR &amp; MUSHAF (ق)</div>
+            <div class="settings-row">
+              <div>
+                <div class="s-title">Tema Latar Pemutar</div>
+                <div class="s-sub">Pemandangan layar putar penuh</div>
+              </div>
+              <select id="selectThemeSetting" class="lg-select"></select>
+            </div>
+            <div class="settings-row">
+              <div>
+                <div class="s-title">Tampilkan Terjemahan Indonesia</div>
+                <div class="s-sub">Kemenag RI pada tampilan ayat (ق)</div>
+              </div>
+              <label class="ios-switch">
+                <input type="checkbox" id="toggleShowTranslation" checked />
+                <span class="ios-slider"></span>
+              </label>
+            </div>
+            <div class="settings-row">
+              <div>
+                <div class="s-title">Tampilkan Transliterasi Latin</div>
+                <div class="s-sub">Panduan bacaan latin di bawah ayat</div>
+              </div>
+              <label class="ios-switch">
+                <input type="checkbox" id="toggleShowLatin" />
+                <span class="ios-slider"></span>
+              </label>
+            </div>
+            <div class="settings-row">
+              <div>
+                <div class="s-title">Ukuran Huruf Arab</div>
+                <div class="s-sub">Sesuaikan kenyamanan membaca</div>
+              </div>
+              <select id="selectArabSize" class="lg-select">
+                <option value="24px">Sedang</option>
+                <option value="30px" selected>Besar</option>
+                <option value="36px">Sangat Besar</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 5: CARI ==================== -->
+        <section class="tab-view" id="view-search" aria-label="Cari">
+          <header class="page-header">
+            <h1 class="page-title">Cari</h1>
+          </header>
+
+          <div class="search-pill-wrap lg-input-pill">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="2.2"/>
+              <path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+            <input type="search" id="globalSearchInput" class="search-pill-input" placeholder="Cari 114 surah, arti, qari, atau kisah..." autocomplete="off" />
+          </div>
+
+          <div class="filter-chips-row" id="searchFilterChips">
+            <button class="lg-chip active" data-filter="all" type="button">Semua</button>
+            <button class="lg-chip" data-filter="surah" type="button">114 Surah</button>
+            <button class="lg-chip" data-filter="qari" type="button">Qari</button>
+            <button class="lg-chip" data-filter="story" type="button">Cerita Audio</button>
+          </div>
+
+          <div id="globalSearchResults" class="search-results-wrap"></div>
+        </section>
+
+      </main>
+
+      <!-- ==================== FLOATING LIQUID GLASS MINI PLAYER ==================== -->
+      <div class="mini-player lg-dock-glass" id="miniPlayer" role="region" aria-label="Pemutar Mini">
+        <div class="mini-player-tap" id="miniPlayerOpenArea">
+          <div class="mini-avatar-wrap">
+            <img src="assets/qaris/husary.jpg" alt="Qari" class="mini-avatar" id="miniAvatar" />
+            <div class="mini-eq-bars" id="miniEqBars" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+          <div class="mini-meta">
+            <div class="mini-title" id="miniTitle">67. Al-Mulk (الملك)</div>
+            <div class="mini-subtitle" id="miniSubtitle">Mahmoud Khalil Al-Husary</div>
+          </div>
+        </div>
+        <div class="mini-controls">
+          <button class="lg-icon-btn mini-orb lg-pressable" id="miniPlayBtn" type="button" aria-label="Putar atau Jeda">
+            <svg id="miniPlayIcon" width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M6.5 4.5l13.5 7.5-13.5 7.5v-15z"/>
+            </svg>
+          </button>
+          <button class="lg-icon-btn mini-orb lg-pressable" id="miniNextBtn" type="button" aria-label="Surah Berikutnya">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M4.5 6.5l8 5.5-8 5.5v-11zm8.5 0l8 5.5-8 5.5v-11z"/>
+            </svg>
+          </button>
+        </div>
+        <div class="mini-progress-track">
+          <div class="mini-progress-fill" id="miniProgressFill"></div>
+        </div>
+      </div>
+
+      <!-- ==================== iOS 26 LIQUID GLASS BOTTOM TAB DOCK ==================== -->
+      <nav class="bottom-nav lg-dock-glass" id="bottomNav" aria-label="Navigasi Utama">
+        <!-- Sliding Refractive Liquid Glass Capsule -->
+        <div class="nav-liquid-glider" id="navLiquidGlider" aria-hidden="true"></div>
+
+        <button class="nav-item active" data-tab="beranda" data-idx="0" type="button">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M4 10.4L11.25 4a1.15 1.15 0 0 1 1.5 0L20 10.4V19a1.8 1.8 0 0 1-1.8 1.8h-3.6v-5.2a1.2 1.2 0 0 0-1.2-1.2h-2.8a1.2 1.2 0 0 0-1.2 1.2v5.2H5.8A1.8 1.8 0 0 1 4 19v-8.6z" fill="currentColor"/>
+          </svg>
+          <span>Beranda</span>
+        </button>
+        <button class="nav-item" data-tab="qari" data-idx="1" type="button">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <circle cx="9.2" cy="8.2" r="3.4" fill="currentColor"/>
+            <path d="M3.4 19.4c0-3 2.6-5.4 5.8-5.4s5.8 2.4 5.8 5.4" fill="currentColor"/>
+            <path d="M17.1 7.5a4.4 4.4 0 0 1 0 6.2M19.8 5.2a7.8 7.8 0 0 1 0 10.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span>Qari</span>
+        </button>
+        <button class="nav-item" data-tab="playlist" data-idx="2" type="button">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+            <rect x="3.5" y="3.5" width="7.4" height="7.4" rx="2.3"/>
+            <rect x="13.1" y="3.5" width="7.4" height="7.4" rx="2.3" opacity="0.82"/>
+            <rect x="3.5" y="13.1" width="7.4" height="7.4" rx="2.3" opacity="0.82"/>
+            <rect x="13.1" y="13.1" width="7.4" height="7.4" rx="2.3"/>
+          </svg>
+          <span>Daftar Putar</span>
+        </button>
+        <button class="nav-item" data-tab="settings" data-idx="3" type="button">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="2.1"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" stroke="currentColor" stroke-width="1.85"/>
+          </svg>
+          <span>Pengaturan</span>
+        </button>
+        <button class="nav-item" data-tab="search" data-idx="4" type="button">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="2.35"/>
+            <path d="M16 16l4.6 4.6" stroke="currentColor" stroke-width="2.35" stroke-linecap="round"/>
+          </svg>
+          <span>Cari</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- ==================== FULLSCREEN NOW PLAYING SHEET ==================== -->
+    <div class="now-playing-sheet" id="nowPlayingSheet" aria-hidden="true">
+      <div class="np-backdrop" id="npBackdrop"></div>
+      <div class="np-scrim"></div>
+
+      <!-- Top Drag Handle -->
+      <button class="np-grabber-area" id="btnMinimizePlayer" type="button" aria-label="Tutup Pemutar Penuh">
+        <span class="np-grabber-bar"></span>
+      </button>
+
+      <!-- Top Utility Liquid Glass Pills (Hujan & Settings) -->
+      <div class="np-top-bar">
+        <button class="np-glass-pill lg-pressable" id="btnAmbientPill" type="button">
+          <span class="ambient-pill-icon" id="ambientPillIcon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M17.5 16H7a4.5 4.5 0 0 1-.4-8.98A6 6 0 0 1 18.3 8.2a3.9 3.9 0 0 1-.8 7.8z"/>
+              <path d="M8.5 18.5l-1.2 2.5m4.7-2.5l-1.2 2.5m4.7-2.5l-1.2 2.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span id="ambientPillLabel">Hujan</span>
+        </button>
+        <button class="np-glass-circle lg-pressable" id="btnPlayerThemeQuick" type="button" aria-label="Pengaturan Pemutar">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="2.1"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" stroke="currentColor" stroke-width="1.9"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Upper Dynamic Overlay Slot -->
+      <div class="np-middle-slot" id="npMiddleSlot">
+
+        <!-- PANEL A: LANJUT MEMUTAR -->
+        <div class="np-frosted-card" id="npPanelQueue" hidden>
+          <div class="np-card-header">
+            <h3 class="np-card-title">Lanjut Memutar</h3>
+            <div class="np-card-actions">
+              <button class="np-mini-circle lg-pressable" id="btnShuffle" type="button" title="Acak Surah" aria-label="Acak">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                  <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <button class="np-mini-circle lg-pressable" id="btnRepeat" type="button" title="Ulangi Surah" aria-label="Ulangi">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                  <path d="M17 2l4 4-4 4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M3 11V9a4 4 0 0 1 4-4h14M7 22l-4-4 4-4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M21 13v2a4 4 0 0 1-4 4H3" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="np-queue-search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2.2"/>
+              <path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+            <input type="search" id="npQueueSearchInput" placeholder="Cari surah..." autocomplete="off" />
+          </div>
+          <div class="np-queue-list" id="npQueueList"></div>
+        </div>
+
+        <!-- PANEL B: MUSHAF AYAT & TERJEMAHAN (ق) -->
+        <div class="np-frosted-card" id="npPanelMushaf" hidden>
+          <div class="np-card-header">
+            <h3 class="np-card-title" id="mushafHeaderTitle">Al-Mulk • 30 Ayat</h3>
+            <button class="np-mini-pill lg-pressable" id="btnToggleTransQuick" type="button">Terjemahan</button>
+          </div>
+          <div class="np-mushaf-list" id="npMushafList">
+            <div class="mushaf-loading">Memuat teks ayat Al-Qur'an...</div>
+          </div>
+        </div>
+
+        <!-- PANEL C: AUDIO & AMBIENT MIXER -->
+        <div class="np-frosted-card np-compact-card" id="npPanelMixer" hidden>
+          <div class="np-card-header">
+            <h3 class="np-card-title">Suara &amp; Suasana Alam</h3>
+          </div>
+          <div class="mixer-slider-group">
+            <div class="mixer-label-row">
+              <span>Volume Qari</span>
+              <span id="qariVolValue">100%</span>
+            </div>
+            <input type="range" id="qariVolSlider" min="0" max="100" value="100" class="glass-range" />
+          </div>
+          <div class="mixer-slider-group">
+            <div class="mixer-label-row">
+              <span>Volume Suara Alam</span>
+              <span id="ambientVolValue">38%</span>
+            </div>
+            <input type="range" id="ambientVolSlider" min="5" max="100" value="38" class="glass-range" />
+          </div>
+          <div class="ambient-chips-grid" id="ambientChipsGrid"></div>
+        </div>
+
+        <!-- PANEL D: SLEEP TIMER & TEMA -->
+        <div class="np-frosted-card np-compact-card" id="npPanelSleep" hidden>
+          <div class="np-card-header">
+            <h3 class="np-card-title">Waktu Tidur &amp; Latar</h3>
+            <span class="sleep-live-badge" id="npSleepBadge">Mati</span>
+          </div>
+          <div class="sleep-sub-label">Hentikan otomatis setelah:</div>
+          <div class="sleep-chips-row" id="sleepChipsRow">
+            <button class="ambient-chip active" data-sleep="0" type="button">Mati</button>
+            <button class="ambient-chip" data-sleep="15" type="button">15 mnt</button>
+            <button class="ambient-chip" data-sleep="30" type="button">30 mnt</button>
+            <button class="ambient-chip" data-sleep="45" type="button">45 mnt</button>
+            <button class="ambient-chip" data-sleep="60" type="button">60 mnt</button>
+          </div>
+          <div class="sleep-sub-label" style="margin-top:14px;">Pemandangan Latar:</div>
+          <div class="sleep-chips-row" id="themeChipsRow"></div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Liquid Glass Controls Area -->
+      <div class="np-bottom-area">
+        <!-- Track Meta Row -->
+        <div class="np-track-row">
+          <div class="np-avatar-halo" id="npAvatarHalo">
+            <img src="assets/qaris/husary.jpg" alt="Qari" class="np-qari-avatar" id="npQariAvatar" />
+          </div>
+          <div class="np-track-texts">
+            <h2 class="np-surah-title" id="npSurahTitle">Al-Mulk</h2>
+            <p class="np-qari-subtitle" id="npQariSubtitle">Mahmoud Khalil Al-Husary</p>
+          </div>
+          <div class="np-track-btns">
+            <button class="np-glass-circle lg-pressable" id="btnBookmarkSurah" type="button" aria-label="Simpan Surah Favorit">
+              <span id="npBookmarkStar" class="star-icon-svg"></span>
+            </button>
+            <button class="np-glass-circle lg-pressable" id="btnShareTrack" type="button" aria-label="Bagikan Surah">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M13.5 5.5V3l7.5 6.5-7.5 6.5v-2.8c-4.8 0-8.2 1.5-10.5 4.8.9-5 3.9-9.6 10.5-10.5z" fill="currentColor"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Transport Controls Row (Liquid Glass Droplets) -->
+        <div class="np-transport-row">
+          <button class="np-glass-mini-pill lg-pressable" id="btnPlaybackSpeed" type="button">1x</button>
+          <button class="np-transport-orb lg-pressable" id="btnPrevSurah" type="button" aria-label="Surah Sebelumnya">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19.5 6.5l-8 5.5 8 5.5v-11zm-8.5 0L3 12l8 5.5v-11z"/>
+            </svg>
+          </button>
+          <button class="np-play-main lg-pearl-orb lg-pressable" id="btnMainPlay" type="button" aria-label="Putar atau Jeda">
+            <svg id="npMainPlayIcon" width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M7 4.5l13 7.5-13 7.5v-15z"/>
+            </svg>
+          </button>
+          <button class="np-transport-orb lg-pressable" id="btnNextSurah" type="button" aria-label="Surah Berikutnya">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M4.5 6.5l8 5.5-8 5.5v-11zm8.5 0l8 5.5-8 5.5v-11z"/>
+            </svg>
+          </button>
+          <button class="np-glass-mini-pill lg-pressable" id="btnMoreActions" type="button" aria-label="Menu Lainnya">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="5.5" cy="12" r="2"/>
+              <circle cx="12" cy="12" r="2"/>
+              <circle cx="18.5" cy="12" r="2"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Liquid Glass Seek Bar -->
+        <div class="np-seek-wrap">
+          <input type="range" id="npSeekSlider" min="0" max="1000" value="0" class="np-seek-slider" aria-label="Posisi Audio" />
+          <div class="np-time-row">
+            <span id="npTimeCurrent">0:00</span>
+            <span id="npTimeRemaining">-0:00</span>
+          </div>
+        </div>
+
+        <!-- Bottom 4 Liquid Glass Capsule Dock -->
+        <div class="np-footer-dock">
+          <button class="np-foot-btn lg-pressable" data-panel="mixer" type="button" aria-label="Pengatur Suara dan Hujan">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M3 9.5v5h3.8l4.7 4.5V5L6.8 9.5H3zm13.2 2.5a4.2 4.2 0 0 0-2.2-3.7v7.4c1.35-.68 2.2-2.08 2.2-3.7zM14 3.6v2c2.75.82 4.75 3.38 4.75 6.4s-2 5.58-4.75 6.4v2c3.85-.88 6.75-4.3 6.75-8.4S17.85 4.48 14 3.6z"/>
+            </svg>
+          </button>
+          <button class="np-foot-btn qaf-btn lg-pressable" data-panel="mushaf" type="button" aria-label="Baca Ayat dan Terjemahan">
+            <span>ق</span>
+          </button>
+          <button class="np-foot-btn lg-pressable" data-panel="sleep" type="button" aria-label="Pengatur Waktu Tidur">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="11.5" r="2.1" fill="currentColor"/>
+              <path d="M8.5 15a4.8 4.8 0 0 1 0-7m7 7a4.8 4.8 0 0 0 0-7M5.7 17.8a8.8 8.8 0 0 1 0-12.6m12.6 12.6a8.8 8.8 0 0 0 0-12.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M8.8 20.5l3.2-3.6 3.2 3.6H8.8z" fill="currentColor"/>
+            </svg>
+          </button>
+          <button class="np-foot-btn lg-pressable" data-panel="queue" type="button" aria-label="Daftar Surah Lanjut Memutar">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
+              <circle cx="4.5" cy="6.5" r="1.5" fill="currentColor"/>
+              <circle cx="4.5" cy="12" r="1.5" fill="currentColor"/>
+              <circle cx="4.5" cy="17.5" r="1.5" fill="currentColor"/>
+              <path d="M9 6.5h11M9 12h11M9 17.5h11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== QARI DETAIL / PLAYLIST DETAIL SHEET ==================== -->
+    <div class="sub-sheet" id="detailSheet" aria-hidden="true">
+      <div class="sub-sheet-header">
+        <button class="lg-icon-btn lg-pressable" id="btnCloseDetailSheet" type="button" aria-label="Kembali">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M14.5 18l-6-6 6-6" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <h3 class="sub-sheet-title" id="detailSheetTitle">Profil Qari</h3>
+        <button class="lg-icon-btn lg-pressable" id="btnDetailFavQari" type="button" aria-label="Favoritkan">
+          <span id="detailFavIcon" class="star-icon-svg"></span>
+        </button>
+      </div>
+      <div class="sub-sheet-body" id="detailSheetBody"></div>
+    </div>
+
+    <!-- ==================== CERITA AUDIO SHEET ==================== -->
+    <div class="sub-sheet story-sheet" id="storySheet" aria-hidden="true">
+      <div class="sub-sheet-header">
+        <button class="lg-icon-btn lg-pressable" id="btnCloseStorySheet" type="button" aria-label="Tutup Cerita">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M14.5 18l-6-6 6-6" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <h3 class="sub-sheet-title" id="storySheetTopTitle">Cerita Audio</h3>
+        <button class="lg-pill-btn small-pill lg-pressable" id="btnStoryAmbientToggle" type="button">Alam Aktif</button>
+      </div>
+      <div class="sub-sheet-body" id="storySheetBody"></div>
+    </div>
+
+    <!-- ==================== LIQUID GLASS MODAL DIALOG ==================== -->
+    <div class="modal-backdrop" id="modalBackdrop" hidden>
+      <div class="modal-card lg-modal-glass" id="modalCard"></div>
+    </div>
+
+    <!-- Liquid Glass Toast Capsule -->
+    <div class="toast-pill lg-dock-glass" id="toastPill" aria-live="polite"></div>
+
+    <!-- Hidden HTML5 Audio Element -->
+    <audio id="quranAudio" preload="metadata" crossorigin="anonymous"></audio>
+  </div>
+
+  <script src="surahs-data.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

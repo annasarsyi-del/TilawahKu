@@ -1,0 +1,18 @@
+{
+  "name": "TilawahKu — Al-Qur'an, Qari & Cerita Audio Gratis",
+  "short_name": "TilawahKu",
+  "description": "Aplikasi pemutar murattal 15 Qari dunia, 114 Surah, Cerita Audio Nabi, Suara Alam (Hujan & Ombak), dan Mushaf Terjemahan 100% Gratis Tanpa Pro.",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#000000",
+  "theme_color": "#070f36",
+  "icons": [
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

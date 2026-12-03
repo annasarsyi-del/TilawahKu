@@ -1,0 +1,10 @@
+{
+  "name": "tilawahku",
+  "version": "2.0.0",
+  "private": true,
+  "description": "TilawahKu — Al-Qur'an, 15 Qari Dunia, Cerita Audio Nabi & Suara Alam bergaya iOS Liquid Glass (100% Gratis Tanpa Pro)",
+  "scripts": {
+    "start": "node server.js",
+    "deploy": "wrangler deploy"
+  }
+}
