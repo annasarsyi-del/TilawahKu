@@ -1,11 +1,6 @@
-const CACHE_NAME = "tilawahku-v3-proportional-glass";
+const CACHE_NAME = "tilawahku-v4-aistudio";
 const CORE_ASSETS = [
   "./",
-  "./index.html",
-  "./style.css",
-  "./app.js",
-  "./data.js",
-  "./surahs-data.js",
   "./manifest.webmanifest",
   "./assets/bg-highlands.jpg",
   "./assets/story-yunus.jpg",
@@ -33,7 +28,6 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
   if (event.request.method !== "GET" || url.pathname.endsWith(".mp3")) return;
 
-  // Network-first for HTML/CSS/JS so updates appear immediately; cache-first for images
   const isCode = /\.(html|css|js|webmanifest)$/.test(url.pathname) || url.pathname === "/";
   if (isCode && url.origin === self.location.origin) {
     event.respondWith(
