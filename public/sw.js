@@ -1,4 +1,4 @@
-const CACHE_NAME = "tilawahku-v2-liquid-glass";
+const CACHE_NAME = "tilawahku-v3-proportional-glass";
 const CORE_ASSETS = [
   "./",
   "./index.html",

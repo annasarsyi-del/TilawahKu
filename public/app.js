@@ -10,45 +10,61 @@
 
   const STORAGE_KEY = "tilawahku_free_state_v1";
 
-  // Crisp iOS SF-Symbols-Inspired Vector Icons (Replaces flat system emojis)
   const ICONS = {
-    starFill: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.85 5.78 6.38.93-4.61 4.5 1.09 6.35L12 17.06l-5.71 3 1.09-6.35-4.61-4.5 6.38-.93L12 2.5z"/></svg>',
-    starLine: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3.3l2.55 5.18 5.72.83-4.14 4.03.98 5.7L12 16.35l-5.11 2.69.98-5.7-4.14-4.03 5.72-.83L12 3.3z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>',
-    play: '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 4.5l13.5 7.5-13.5 7.5v-15z"/></svg>',
+    starFill: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.85 5.78 6.38.93-4.61 4.5 1.09 6.35L12 17.06l-5.71 3 1.09-6.35-4.61-4.5 6.38-.93L12 2.5z"/></svg>',
+    starLine: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 3.3l2.55 5.18 5.72.83-4.14 4.03.98 5.7L12 16.35l-5.11 2.69.98-5.7-4.14-4.03 5.72-.83L12 3.3z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>',
+    play: '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 4.5l13.5 7.5-13.5 7.5v-15z"/></svg>',
     playLarge: '<path d="M7 4.5l13 7.5-13 7.5v-15z"/>',
     pauseLarge: '<rect x="6" y="4.5" width="4.3" height="15" rx="1.6"/><rect x="13.7" y="4.5" width="4.3" height="15" rx="1.6"/>',
-    stop: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="5.5" y="5.5" width="13" height="13" rx="2.6"/></svg>',
-    speaker: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9.5v5h3.8l4.7 4.5V5L6.8 9.5H3zm13.2 2.5a4.2 4.2 0 0 0-2.2-3.7v7.4c1.35-.68 2.2-2.08 2.2-3.7zM14 3.6v2c2.75.82 4.75 3.38 4.75 6.4s-2 5.58-4.75 6.4v2c3.85-.88 6.75-4.3 6.75-8.4S17.85 4.48 14 3.6z"/></svg>',
-    mute: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 9.5v5h3.8l4.7 4.5V5L6.8 9.5H3z" fill="currentColor"/><path d="M16 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>',
-    shuffle: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    bars: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 8h14M5 12h14M5 16h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
-    download: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    mic: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
-    plus: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
-    moon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M20.2 14.8A8.5 8.5 0 0 1 9.2 3.8a8.5 8.5 0 1 0 11 11z"/></svg>',
-    leaf: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19.5 4.5c-6.5 0-12 3.8-13.5 10.2-.3 1.3.1 2.5.8 3.5l4.9-4.9a1 1 0 0 1 1.4 1.4l-4.9 4.9c1 .7 2.2 1.1 3.5.8C18.1 18.9 21 13.4 21 6c0-.8-.7-1.5-1.5-1.5z"/></svg>',
-    sparkles: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.1 5.4 5.4 2.1-5.4 2.1L12 17.5l-2.1-5.4-5.4-2.1 5.4-2.1L12 2.5zm6.5 12l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1 1-2.5z"/></svg>',
-    sun: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2.5v2.3M12 19.2v2.3M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.3M19.2 12h2.3M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>',
-    book: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3.5h11A2.5 2.5 0 0 1 19.5 6v13.5a1 1 0 0 1-1 1H7.2a2.7 2.7 0 0 1-2.7-2.7V5A1.5 1.5 0 0 1 6 3.5zm1.5 13a1.2 1.2 0 0 0 0 2.4h10v-2.4h-10z"/></svg>',
-    music: '<svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M9 17.5a2.5 2.5 0 1 1-2-2.45V6.2a1.5 1.5 0 0 1 1.18-1.46l9-2A1.5 1.5 0 0 1 19 4.2v9.85a2.5 2.5 0 1 1-2-2.45V6.47l-8 1.78v9.25z"/></svg>'
+    stop: '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><rect x="5.5" y="5.5" width="13" height="13" rx="2.6"/></svg>',
+    speaker: '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9.5v5h3.8l4.7 4.5V5L6.8 9.5H3zm13.2 2.5a4.2 4.2 0 0 0-2.2-3.7v7.4c1.35-.68 2.2-2.08 2.2-3.7zM14 3.6v2c2.75.82 4.75 3.38 4.75 6.4s-2 5.58-4.75 6.4v2c3.85-.88 6.75-4.3 6.75-8.4S17.85 4.48 14 3.6z"/></svg>',
+    mute: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M3 9.5v5h3.8l4.7 4.5V5L6.8 9.5H3z" fill="currentColor"/><path d="M16 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>',
+    shuffle: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    bars: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M5 8h14M5 12h14M5 16h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    download: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    mic: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    plus: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    check: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20 6.5L9.5 17 4.5 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    close: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg>',
+    chevronRight: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M9.5 6.5l5.5 5.5-5.5 5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    moon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.2 14.8A8.5 8.5 0 0 1 9.2 3.8a8.5 8.5 0 1 0 11 11z"/></svg>',
+    leaf: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19.5 4.5c-6.5 0-12 3.8-13.5 10.2-.3 1.3.1 2.5.8 3.5l4.9-4.9a1 1 0 0 1 1.4 1.4l-4.9 4.9c1 .7 2.2 1.1 3.5.8C18.1 18.9 21 13.4 21 6c0-.8-.7-1.5-1.5-1.5z"/></svg>',
+    sparkles: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.1 5.4 5.4 2.1-5.4 2.1L12 17.5l-2.1-5.4-5.4-2.1 5.4-2.1L12 2.5zm6.5 12l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1 1-2.5z"/></svg>',
+    sun: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2.5v2.3M12 19.2v2.3M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.3M19.2 12h2.3M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>',
+    book: '<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3.5h11A2.5 2.5 0 0 1 19.5 6v13.5a1 1 0 0 1-1 1H7.2a2.7 2.7 0 0 1-2.7-2.7V5A1.5 1.5 0 0 1 6 3.5zm1.5 13a1.2 1.2 0 0 0 0 2.4h10v-2.4h-10z"/></svg>',
+    music: '<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M9 17.5a2.5 2.5 0 1 1-2-2.45V6.2a1.5 1.5 0 0 1 1.18-1.46l9-2A1.5 1.5 0 0 1 19 4.2v9.85a2.5 2.5 0 1 1-2-2.45V6.47l-8 1.78v9.25z"/></svg>'
   };
 
   const AMBIENT_SVGS = {
     off: ICONS.mute,
-    rain: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M17.5 15.5H7a4.3 4.3 0 0 1-.4-8.58A5.8 5.8 0 0 1 18.2 8a3.8 3.8 0 0 1-.7 7.5z" fill="currentColor"/><path d="M8.5 18l-1.1 2.4m4.6-2.4l-1.1 2.4m4.6-2.4l-1.1 2.4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>',
-    storm: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M17.5 15H7a4.3 4.3 0 0 1-.4-8.58A5.8 5.8 0 0 1 18.2 7.5a3.8 3.8 0 0 1-.7 7.5z" fill="currentColor"/><path d="M13 13.5l-2.4 3.8h2.6l-1.4 3.7" stroke="#fde047" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    ocean: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 10c2.2 0 2.8-2 5-2s2.8 2 5 2 2.8-2 5-2 2.8 2 3 2M3 15.5c2.2 0 2.8-2 5-2s2.8 2 5 2 2.8-2 5-2 2.8 2 3 2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>',
-    wind: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 9.5h11.5a2.5 2.5 0 1 0-2.4-3.2M3 13.5h14.5a2.5 2.5 0 1 1-2.4 3.2M5 17.5h6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
-    night: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.8 14.6A8 8 0 0 1 9.4 4.2a8 8 0 1 0 10.4 10.4z"/></svg>'
+    rain: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M17.5 15.5H7a4.3 4.3 0 0 1-.4-8.58A5.8 5.8 0 0 1 18.2 8a3.8 3.8 0 0 1-.7 7.5z" fill="currentColor"/><path d="M8.5 18l-1.1 2.4m4.6-2.4l-1.1 2.4m4.6-2.4l-1.1 2.4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>',
+    storm: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M17.5 15H7a4.3 4.3 0 0 1-.4-8.58A5.8 5.8 0 0 1 18.2 7.5a3.8 3.8 0 0 1-.7 7.5z" fill="currentColor"/><path d="M13 13.5l-2.4 3.8h2.6l-1.4 3.7" stroke="#fde047" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    ocean: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M3 10c2.2 0 2.8-2 5-2s2.8 2 5 2 2.8-2 5-2 2.8 2 3 2M3 15.5c2.2 0 2.8-2 5-2s2.8 2 5 2 2.8-2 5-2 2.8 2 3 2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>',
+    wind: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M4 9.5h11.5a2.5 2.5 0 1 0-2.4-3.2M3 13.5h14.5a2.5 2.5 0 1 1-2.4 3.2M5 17.5h6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    night: '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19.8 14.6A8 8 0 0 1 9.4 4.2a8 8 0 1 0 10.4 10.4z"/></svg>'
   };
 
   const PLAYLIST_ICON_MAP = {
-    tidur: { svg: ICONS.moon, cls: "blue-glow" },
-    tenang: { svg: ICONS.leaf, cls: "emerald-glow" },
-    jumat: { svg: ICONS.sparkles, cls: "violet-glow" },
-    pagi: { svg: ICONS.sun, cls: "amber-glow" },
-    juzamma: { svg: ICONS.book, cls: "blue-glow" }
+    tidur: { svg: ICONS.moon, cls: "blue-tone" },
+    tenang: { svg: ICONS.leaf, cls: "emerald-tone" },
+    jumat: { svg: ICONS.sparkles, cls: "violet-tone" },
+    pagi: { svg: ICONS.sun, cls: "amber-tone" },
+    juzamma: { svg: ICONS.book, cls: "blue-tone" }
   };
+
+  const ARAB_SIZE_OPTIONS = [
+    { id: "24px", label: "Sedang", desc: "Ukuran ringkas & padat" },
+    { id: "28px", label: "Besar", desc: "Proporsional & nyaman dibaca" },
+    { id: "34px", label: "Sangat Besar", desc: "Huruf jelas untuk jarak jauh" }
+  ];
+
+  const SLEEP_OPTIONS = [
+    { id: "0", label: "Mati", desc: "Putar terus tanpa batas waktu" },
+    { id: "15", label: "15 Menit", desc: "Hentikan otomatis setelah 15 menit" },
+    { id: "30", label: "30 Menit", desc: "Hentikan otomatis setelah 30 menit" },
+    { id: "45", label: "45 Menit", desc: "Hentikan otomatis setelah 45 menit" },
+    { id: "60", label: "60 Menit", desc: "Hentikan otomatis setelah 1 jam" }
+  ];
 
   const defaultState = {
     currentQariId: "husary",
@@ -66,7 +82,7 @@
     themeId: "highlands",
     showTranslation: true,
     showLatin: false,
-    arabFontSize: "30px",
+    arabFontSize: "28px",
     stats: {
       secondsListened: 0,
       surahsPlayed: 1,
@@ -76,12 +92,12 @@
 
   let state = loadState();
   let activeQueueSurahs = null;
-  let activeQueueLabel = "114 Surah";
   let activeNpPanel = null;
   let mushafCache = {};
   let isSeeking = false;
   let usedBackupServer = false;
   let sleepRemainingSec = 0;
+  let sleepSelectedMins = 0;
   let sleepIntervalId = null;
   let currentSearchFilter = "all";
   let storyNarrationActive = false;
@@ -131,6 +147,15 @@
     return `${mins}:${String(secs).padStart(2, "0")}`;
   }
 
+  function updateRangeFill(inputEl) {
+    if (!inputEl) return;
+    const min = Number(inputEl.min) || 0;
+    const max = Number(inputEl.max) || 100;
+    const val = Number(inputEl.value) || 0;
+    const pct = max > min ? ((val - min) / (max - min)) * 100 : 0;
+    inputEl.style.setProperty("--fill-pct", `${Math.max(0, Math.min(100, pct))}%`);
+  }
+
   let toastTimer = null;
   function showToast(msg) {
     const el = document.getElementById("toastPill");
@@ -138,7 +163,7 @@
     el.textContent = msg;
     el.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove("show"), 2300);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
   }
 
   function escapeHtml(str) {
@@ -149,7 +174,6 @@
       .replace(/"/g, "&quot;");
   }
 
-  // Sync 3D iOS Stage Depth when any sheet or modal is open
   function syncStageDepth() {
     const npOpen = document.getElementById("nowPlayingSheet").classList.contains("open");
     const dtOpen = document.getElementById("detailSheet").classList.contains("open");
@@ -310,8 +334,8 @@
         src.buffer = pinkBuf;
         src.loop = true;
         const bp = context.createBiquadFilter();
-        bp.frequency.value = 420;
         bp.type = "bandpass";
+        bp.frequency.value = 420;
         bp.Q.value = 2.6;
 
         const lfo = context.createOscillator();
@@ -467,7 +491,9 @@
     const pct = dur > 0 ? Math.min(100, (cur / dur) * 100) : 0;
 
     document.getElementById("miniProgressFill").style.width = `${pct}%`;
-    document.getElementById("npSeekSlider").value = dur > 0 ? Math.round((cur / dur) * 1000) : 0;
+    const seekEl = document.getElementById("npSeekSlider");
+    seekEl.value = dur > 0 ? Math.round((cur / dur) * 1000) : 0;
+    updateRangeFill(seekEl);
     document.getElementById("npTimeCurrent").textContent = formatTime(cur);
     document.getElementById("npTimeRemaining").textContent = dur > 0 ? `-${formatTime(Math.max(0, dur - cur))}` : "-0:00";
   });
@@ -476,6 +502,7 @@
     const dur = audio.duration || 0;
     document.getElementById("npTimeCurrent").textContent = formatTime(audio.currentTime || 0);
     document.getElementById("npTimeRemaining").textContent = `-${formatTime(dur)}`;
+    updateRangeFill(document.getElementById("npSeekSlider"));
   });
 
   audio.addEventListener("ended", () => {
@@ -548,6 +575,7 @@
     const starEl = document.getElementById("npBookmarkStar");
     starEl.innerHTML = isStarred ? ICONS.starFill : ICONS.starLine;
     starEl.classList.toggle("starred", isStarred);
+    document.getElementById("btnBookmarkSurah").classList.toggle("active", isStarred);
 
     document.getElementById("btnShuffle").classList.toggle("active", !!state.shuffle);
     document.getElementById("btnRepeat").classList.toggle("active", !!state.repeatOne);
@@ -564,7 +592,7 @@
         <p class="story-card-desc">${escapeHtml(st.subtitle)}</p>
         <div class="story-card-footer">
           <span class="story-meta-tag">${escapeHtml(st.duration)}</span>
-          <span class="story-start-btn">
+          <span class="lg-btn lg-btn-xs lg-btn-luminous">
             ${ICONS.play}
             <span>Mulai</span>
           </span>
@@ -621,7 +649,7 @@
     grid.innerHTML = picks.map((n, i) => {
       const s = getSurah(n);
       return `
-        <button class="quick-surah-card lg-pressable stagger-item" style="--stagger:${i};" data-surah="${s.n}" type="button">
+        <button class="quick-surah-card lg-card lg-pressable stagger-item" style="--stagger:${i};" data-surah="${s.n}" type="button">
           <div class="qs-num">${s.n}</div>
           <div class="qs-info">
             <div class="qs-title">${escapeHtml(s.latin)}</div>
@@ -660,7 +688,7 @@
     listEl.innerHTML = filtered.map((item, i) => {
       const starred = state.favQaris.includes(item.id);
       return `
-        <div class="qari-list-row lg-pressable stagger-item" style="--stagger:${Math.min(i, 10)};" data-qari-id="${item.id}">
+        <div class="qari-list-row lg-card lg-pressable stagger-item" style="--stagger:${Math.min(i, 10)};" data-qari-id="${item.id}">
           <div class="ql-avatar">
             <img src="${item.avatar}" alt="${escapeHtml(item.name)}" class="qari-studio-img" loading="lazy" />
           </div>
@@ -668,7 +696,7 @@
             <div class="ql-name">${escapeHtml(item.name)}</div>
             <div class="ql-origin">${escapeHtml(item.origin)}</div>
           </div>
-          <button class="ql-fav-btn ${starred ? "starred" : ""}" data-fav-qari="${item.id}" type="button" aria-label="Favorit">
+          <button class="lg-orb-btn sm-orb ql-fav-btn lg-pressable ${starred ? "starred" : ""}" data-fav-qari="${item.id}" type="button" aria-label="Favorit">
             ${starred ? ICONS.starFill : ICONS.starLine}
           </button>
         </div>
@@ -711,18 +739,18 @@
     const curatedEl = document.getElementById("curatedPlaylistsGrid");
     curatedEl.innerHTML = CURATED_PLAYLISTS.map((pl, i) => {
       const qari = getQari(pl.qariId);
-      const metaIcon = PLAYLIST_ICON_MAP[pl.id] || { svg: ICONS.book, cls: "blue-glow" };
+      const metaIcon = PLAYLIST_ICON_MAP[pl.id] || { svg: ICONS.book, cls: "blue-tone" };
       return `
-        <div class="playlist-card lg-pressable stagger-item" style="background:${pl.gradient};--stagger:${i};" data-curated-id="${pl.id}">
-          <div class="lg-orb-icon ${metaIcon.cls}">${metaIcon.svg}</div>
+        <div class="playlist-card lg-card lg-pressable stagger-item" style="background:${pl.gradient};--stagger:${i};" data-curated-id="${pl.id}">
+          <div class="lg-squircle-icon ${metaIcon.cls}">${metaIcon.svg}</div>
           <div class="pl-info">
             <div class="pl-title">${escapeHtml(pl.title)}</div>
             <div class="pl-sub">${escapeHtml(pl.subtitle)}</div>
             <div class="pl-meta">${pl.surahs.length} Surah • ${escapeHtml(qari.shortName)}</div>
           </div>
-          <div class="pl-play-circle" data-play-curated="${pl.id}">
+          <button class="lg-orb-btn sm-orb lg-btn-luminous lg-pressable" data-play-curated="${pl.id}" type="button" aria-label="Putar Koleksi">
             ${ICONS.play}
-          </div>
+          </button>
         </div>
       `;
     }).join("");
@@ -733,7 +761,6 @@
         if (!pl) return;
         if (e.target.closest("[data-play-curated]")) {
           activeQueueSurahs = [...pl.surahs];
-          activeQueueLabel = pl.title;
           playSurah(pl.surahs[0], pl.qariId, true);
         } else {
           openPlaylistDetail(pl.title, pl.subtitle, pl.surahs, pl.qariId);
@@ -746,13 +773,13 @@
     if (state.customPlaylists.length > 0) {
       customBlock.style.display = "block";
       customGrid.innerHTML = state.customPlaylists.map((pl, i) => `
-        <div class="playlist-card lg-pressable stagger-item" style="background:linear-gradient(135deg,rgba(56,128,255,0.22),rgba(15,23,42,0.5));--stagger:${i};" data-custom-id="${pl.id}">
-          <div class="lg-orb-icon blue-glow">${ICONS.music}</div>
+        <div class="playlist-card lg-card sapphire-card lg-pressable stagger-item" style="--stagger:${i};" data-custom-id="${pl.id}">
+          <div class="lg-squircle-icon blue-tone">${ICONS.music}</div>
           <div class="pl-info">
             <div class="pl-title">${escapeHtml(pl.title)}</div>
             <div class="pl-sub">${pl.surahs.length} Surah pilihan Anda</div>
           </div>
-          <div class="pl-play-circle">${ICONS.play}</div>
+          <span class="lg-orb-btn sm-orb lg-btn-luminous">${ICONS.play}</span>
         </div>
       `).join("");
 
@@ -783,14 +810,15 @@
         ? QARIS.filter((item) => item.name.toLowerCase().includes(q) || item.origin.toLowerCase().includes(q))
         : (currentSearchFilter === "qari" ? QARIS : []);
       if (qMatches.length > 0) {
-        html += `<div class="section-header" style="margin-top:8px;"><h3 class="section-title" style="font-size:17px;">Qari (${qMatches.length})</h3></div>`;
+        html += `<div class="section-header" style="margin-top:6px;"><h3 class="section-title" style="font-size:16px;">Qari (${qMatches.length})</h3></div>`;
         html += qMatches.map((item, i) => `
-          <div class="qari-list-row lg-pressable stagger-item" style="margin-bottom:8px;--stagger:${Math.min(i, 8)};" data-search-qari="${item.id}">
+          <div class="qari-list-row lg-card lg-pressable stagger-item" style="margin-bottom:8px;--stagger:${Math.min(i, 8)};" data-search-qari="${item.id}">
             <div class="ql-avatar"><img src="${item.avatar}" alt="${escapeHtml(item.name)}" class="qari-studio-img"/></div>
             <div class="ql-info">
               <div class="ql-name">${escapeHtml(item.name)}</div>
               <div class="ql-origin">${escapeHtml(item.origin)}</div>
             </div>
+            <span class="lg-mini-orb">${ICONS.chevronRight}</span>
           </div>
         `).join("");
       }
@@ -801,14 +829,15 @@
         ? STORIES.filter((st) => st.title.toLowerCase().includes(q) || st.subtitle.toLowerCase().includes(q))
         : (currentSearchFilter === "story" ? STORIES : []);
       if (stMatches.length > 0) {
-        html += `<div class="section-header" style="margin-top:12px;"><h3 class="section-title" style="font-size:17px;">Cerita Audio (${stMatches.length})</h3></div>`;
+        html += `<div class="section-header" style="margin-top:10px;"><h3 class="section-title" style="font-size:16px;">Cerita Audio (${stMatches.length})</h3></div>`;
         html += stMatches.map((st, i) => `
-          <div class="surah-row-item lg-pressable stagger-item" style="--stagger:${Math.min(i, 8)};" data-search-story="${st.id}">
+          <div class="surah-row-item lg-card lg-pressable stagger-item" style="--stagger:${Math.min(i, 8)};" data-search-story="${st.id}">
             <div class="surah-num-box" style="color:#93c5fd;">${ICONS.book}</div>
             <div class="surah-row-main">
               <div class="surah-row-title">${escapeHtml(st.title)}</div>
               <div class="surah-row-sub">${escapeHtml(st.duration)}</div>
             </div>
+            <span class="lg-mini-orb">${ICONS.play}</span>
           </div>
         `).join("");
       }
@@ -824,9 +853,9 @@
           )
         : SURAHS;
 
-      html += `<div class="section-header" style="margin-top:12px;"><h3 class="section-title" style="font-size:17px;">Surah Al-Qur'an (${sMatches.length})</h3></div>`;
+      html += `<div class="section-header" style="margin-top:10px;"><h3 class="section-title" style="font-size:16px;">Surah Al-Qur'an (${sMatches.length})</h3></div>`;
       html += sMatches.map((s, i) => `
-        <div class="surah-row-item lg-pressable ${i < 12 ? "stagger-item" : ""}" style="${i < 12 ? `--stagger:${i};` : ""}" data-search-surah="${s.n}">
+        <div class="surah-row-item lg-card lg-pressable ${i < 12 ? "stagger-item" : ""}" style="${i < 12 ? `--stagger:${i};` : ""}" data-search-surah="${s.n}">
           <div class="surah-num-box">${s.n}</div>
           <div class="surah-row-main">
             <div class="surah-row-title">${escapeHtml(s.latin)}</div>
@@ -866,6 +895,7 @@
       const iconSpan = document.getElementById("detailFavIcon");
       iconSpan.innerHTML = starred ? ICONS.starFill : ICONS.starLine;
       iconSpan.classList.toggle("starred", starred);
+      favBtn.classList.toggle("active", starred);
     };
     updateStar();
     favBtn.onclick = () => {
@@ -875,23 +905,23 @@
 
     const body = document.getElementById("detailSheetBody");
     body.innerHTML = `
-      <div class="qari-detail-hero lg-surface">
+      <div class="qari-detail-hero lg-card">
         <div class="qd-avatar"><img src="${qari.avatar}" alt="${escapeHtml(qari.name)}" class="qari-studio-img"/></div>
         <h2 class="qd-name">${escapeHtml(qari.name)}</h2>
         <p class="qd-origin">${escapeHtml(qari.origin)} • 114 Surah Gratis</p>
         <div class="qd-actions">
-          <button class="lg-pearl-btn lg-pressable" id="btnPlayQariNow" type="button">
+          <button class="lg-btn lg-btn-luminous lg-pressable" id="btnPlayQariNow" type="button">
             ${ICONS.play}
             <span>Putar Sekarang</span>
           </button>
-          <button class="lg-pill-btn lg-pressable" id="btnShuffleQari" type="button">
+          <button class="lg-btn lg-pressable" id="btnShuffleQari" type="button">
             ${ICONS.shuffle}
-            <span>Acak</span>
+            <span>Acak Surah</span>
           </button>
         </div>
       </div>
-      <div class="search-pill-wrap lg-input-pill">
-        <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none">
+      <div class="lg-search-bar">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none">
           <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2.2"/>
           <path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
         </svg>
@@ -907,13 +937,13 @@
         : SURAHS;
       const listEl = document.getElementById("qdSurahList");
       listEl.innerHTML = items.map((s, i) => `
-        <div class="surah-row-item lg-pressable ${i < 10 ? "stagger-item" : ""}" style="${i < 10 ? `--stagger:${i};` : ""}" data-qd-surah="${s.n}">
+        <div class="surah-row-item lg-card lg-pressable ${i < 10 ? "stagger-item" : ""}" style="${i < 10 ? `--stagger:${i};` : ""}" data-qd-surah="${s.n}">
           <div class="surah-num-box">${s.n}</div>
           <div class="surah-row-main">
             <div class="surah-row-title">${escapeHtml(s.latin)} (${s.ar})</div>
             <div class="surah-row-sub">${escapeHtml(s.arti)} • ${s.ayat} Ayat</div>
           </div>
-          <div class="lg-chevron-pill">${ICONS.play}</div>
+          <span class="lg-mini-orb">${ICONS.play}</span>
         </div>
       `).join("");
 
@@ -952,13 +982,13 @@
     const body = document.getElementById("detailSheetBody");
 
     body.innerHTML = `
-      <div class="qari-detail-hero lg-surface">
+      <div class="qari-detail-hero lg-card">
         <h2 class="qd-name">${escapeHtml(title)}</h2>
         <p class="qd-origin">${escapeHtml(subtitle)} • ${surahNums.length} Surah</p>
         <div class="qd-actions">
-          <button class="lg-pearl-btn lg-pressable" id="btnPlayAllPl" type="button">
+          <button class="lg-btn lg-btn-luminous lg-pressable" id="btnPlayAllPl" type="button">
             ${ICONS.play}
-            <span>Putar Daftar Ini</span>
+            <span>Putar Koleksi Ini</span>
           </button>
         </div>
       </div>
@@ -966,13 +996,13 @@
         ${surahNums.length === 0 ? '<div class="mushaf-loading">Belum ada surah disimpan. Ketuk ikon bintang pada pemutar untuk menambahkan!</div>' : surahNums.map((n, i) => {
           const s = getSurah(n);
           return `
-            <div class="surah-row-item lg-pressable ${i < 12 ? "stagger-item" : ""}" style="${i < 12 ? `--stagger:${i};` : ""}" data-pl-surah="${s.n}">
+            <div class="surah-row-item lg-card lg-pressable ${i < 12 ? "stagger-item" : ""}" style="${i < 12 ? `--stagger:${i};` : ""}" data-pl-surah="${s.n}">
               <div class="surah-num-box">${s.n}</div>
               <div class="surah-row-main">
                 <div class="surah-row-title">${escapeHtml(s.latin)} (${s.ar})</div>
                 <div class="surah-row-sub">${escapeHtml(s.arti)} • ${escapeHtml(qari.shortName)}</div>
               </div>
-              <div class="lg-chevron-pill">${ICONS.play}</div>
+              <span class="lg-mini-orb">${ICONS.play}</span>
             </div>
           `;
         }).join("")}
@@ -983,7 +1013,6 @@
     if (btnAll && surahNums.length > 0) {
       btnAll.addEventListener("click", () => {
         activeQueueSurahs = [...surahNums];
-        activeQueueLabel = title;
         playSurah(surahNums[0], qari.id, true);
       });
     }
@@ -991,7 +1020,6 @@
     body.querySelectorAll("[data-pl-surah]").forEach((row) => {
       row.addEventListener("click", () => {
         activeQueueSurahs = [...surahNums];
-        activeQueueLabel = title;
         playSurah(Number(row.dataset.plSurah), qari.id, true);
       });
     });
@@ -1011,7 +1039,7 @@
     }
     document.querySelectorAll(".story-chapter-card.speaking").forEach((el) => el.classList.remove("speaking"));
     const narrBtn = document.getElementById("btnNarrateStory");
-    if (narrBtn) narrBtn.innerHTML = `${ICONS.speaker}<span>Putar Narasi Suara</span>`;
+    if (narrBtn) narrBtn.innerHTML = `${ICONS.speaker}<span>Narasi Suara</span>`;
   }
 
   function startStoryNarration(story) {
@@ -1030,7 +1058,7 @@
     storyNarrationActive = true;
 
     const narrBtn = document.getElementById("btnNarrateStory");
-    if (narrBtn) narrBtn.innerHTML = `${ICONS.stop}<span>Hentikan Narasi</span>`;
+    if (narrBtn) narrBtn.innerHTML = `${ICONS.stop}<span>Hentikan</span>`;
 
     let idx = 0;
     const speakChapter = () => {
@@ -1076,9 +1104,10 @@
     const updateAmbBtn = () => {
       const m = AMBIENT_MODES.find((x) => x.id === state.ambientMode) || AMBIENT_MODES[0];
       const svg = AMBIENT_SVGS[state.ambientMode] || AMBIENT_SVGS.off;
+      ambToggleBtn.classList.toggle("active", state.ambientMode !== "off");
       ambToggleBtn.innerHTML = state.ambientMode === "off"
-        ? `${AMBIENT_SVGS.off}<span>Alam Mati</span>`
-        : `${svg}<span>${escapeHtml(m.label)}</span>`;
+        ? `${AMBIENT_SVGS.off}<span>Mati</span>`
+        : `${svg}<span>${escapeHtml(m.pillLabel)}</span>`;
     };
     updateAmbBtn();
     ambToggleBtn.onclick = () => {
@@ -1096,15 +1125,15 @@
           <img src="${story.cover}" alt="${escapeHtml(story.title)}" />
         </div>
         <h2 class="qd-name">${escapeHtml(story.title)}</h2>
-        <p class="qd-origin" style="margin-bottom:6px;">${escapeHtml(story.subtitle)}</p>
+        <p class="qd-origin" style="margin-bottom:4px;">${escapeHtml(story.subtitle)}</p>
         <div class="story-narration-bar">
-          <button class="lg-pearl-btn lg-pressable" id="btnNarrateStory" type="button">
+          <button class="lg-btn lg-btn-sm lg-btn-luminous lg-pressable" id="btnNarrateStory" type="button">
             ${ICONS.speaker}
-            <span>Putar Narasi Suara</span>
+            <span>Narasi Suara</span>
           </button>
-          <button class="lg-pill-btn lg-pressable" id="btnPlayStorySurah" type="button">
+          <button class="lg-btn lg-btn-sm lg-pressable" id="btnPlayStorySurah" type="button">
             ${ICONS.play}
-            <span>Tilawah QS. ${escapeHtml(surah.latin)}</span>
+            <span>QS. ${escapeHtml(surah.latin)}</span>
           </button>
         </div>
       </div>
@@ -1116,7 +1145,7 @@
       </div>
 
       ${story.chapters.map((ch, i) => `
-        <article class="story-chapter-card stagger-item" style="--stagger:${i};">
+        <article class="story-chapter-card lg-card stagger-item" style="--stagger:${i};">
           <h4 class="story-ch-title">${escapeHtml(ch.heading)}</h4>
           <p class="story-ch-body">${escapeHtml(ch.body)}</p>
         </article>
@@ -1135,7 +1164,7 @@
     syncStageDepth();
   }
 
-  // ==================== FULLSCREEN NOW PLAYING & OVERLAY PANELS ====================
+  // ==================== FULLSCREEN NOW PLAYING & PROPORTIONAL PANELS ====================
   function openNowPlaying() {
     const sheet = document.getElementById("nowPlayingSheet");
     sheet.style.transform = "";
@@ -1155,6 +1184,9 @@
 
   function toggleNpPanel(panelName) {
     activeNpPanel = activeNpPanel === panelName ? null : panelName;
+
+    const sheet = document.getElementById("nowPlayingSheet");
+    sheet.classList.toggle("panel-open", activeNpPanel !== null);
 
     const mapping = {
       queue: "npPanelQueue",
@@ -1199,7 +1231,7 @@
           <div class="np-q-num">${s.n}</div>
           <div class="np-q-info">
             <div class="np-q-title">${escapeHtml(s.latin)} (${s.ar})</div>
-            <div class="np-q-sub">${escapeHtml(s.arti)}</div>
+            <div class="np-q-sub">${escapeHtml(s.arti)} • ${s.ayat} Ayat</div>
           </div>
           <div class="np-q-bars">${ICONS.bars}</div>
         </div>
@@ -1220,8 +1252,9 @@
 
   async function renderMushafForCurrentSurah() {
     const surah = getSurah(state.currentSurah);
-    document.getElementById("mushafHeaderTitle").textContent = `${surah.latin} (${surah.ar}) • ${surah.ayat} Ayat`;
-    document.documentElement.style.setProperty("--arab-font-size", state.arabFontSize || "30px");
+    document.getElementById("mushafHeaderTitle").textContent = `${surah.latin} • ${surah.ayat} Ayat`;
+    document.documentElement.style.setProperty("--arab-font-size", state.arabFontSize || "28px");
+    document.getElementById("btnToggleTransQuick").classList.toggle("active", !!state.showTranslation);
 
     const listEl = document.getElementById("npMushafList");
     if (!mushafCache[surah.n]) {
@@ -1263,7 +1296,7 @@
     const pill = document.getElementById("btnAmbientPill");
     const iconEl = document.getElementById("ambientPillIcon");
     const lblEl = document.getElementById("ambientPillLabel");
-    const modeObj = AMBIENT_MODES.find((m) => m.id === modeId) || AMBIENT_MODES[1];
+    const modeObj = AMBIENT_MODES.find((m) => m.id === modeId) || AMBIENT_MODES[0];
 
     if (modeId === "off") {
       pill.classList.remove("active-ambient");
@@ -1274,24 +1307,29 @@
       pill.classList.add("active-ambient");
       iconEl.innerHTML = AMBIENT_SVGS[modeId] || AMBIENT_SVGS.rain;
       lblEl.textContent = modeObj.pillLabel;
-      if (notify) showToast(`Suara ${modeObj.label} diaktifkan`);
+      if (notify) showToast(`Suara ${modeObj.label} aktif`);
     }
 
-    const sel = document.getElementById("selectAmbientSetting");
-    if (sel) sel.value = modeId;
+    const settingLbl = document.getElementById("lblAmbientSetting");
+    if (settingLbl) settingLbl.textContent = modeObj.label;
 
     if (activeNpPanel === "mixer") renderMixerPanel();
   }
 
   function renderMixerPanel() {
-    document.getElementById("qariVolSlider").value = Math.round(state.qariVolume * 100);
-    document.getElementById("qariVolValue").textContent = `${Math.round(state.qariVolume * 100)}%`;
-    document.getElementById("ambientVolSlider").value = Math.round(state.ambientVolume * 100);
-    document.getElementById("ambientVolValue").textContent = `${Math.round(state.ambientVolume * 100)}%`;
+    const qSlider = document.getElementById("qariVolSlider");
+    const aSlider = document.getElementById("ambientVolSlider");
+    qSlider.value = Math.round(state.qariVolume * 100);
+    aSlider.value = Math.round(state.ambientVolume * 100);
+    updateRangeFill(qSlider);
+    updateRangeFill(aSlider);
+
+    document.getElementById("qariVolValue").textContent = `${qSlider.value}%`;
+    document.getElementById("ambientVolValue").textContent = `${aSlider.value}%`;
 
     const grid = document.getElementById("ambientChipsGrid");
     grid.innerHTML = AMBIENT_MODES.map((m) => `
-      <button class="ambient-chip ${state.ambientMode === m.id ? "active" : ""}" data-amb="${m.id}" type="button">
+      <button class="lg-btn lg-btn-xs np-option-chip lg-pressable ${state.ambientMode === m.id ? "active" : ""}" data-amb="${m.id}" type="button">
         ${AMBIENT_SVGS[m.id] || AMBIENT_SVGS.rain}
         <span>${escapeHtml(m.label)}</span>
       </button>
@@ -1305,6 +1343,16 @@
   function setSleepTimer(minutes) {
     clearInterval(sleepIntervalId);
     const mins = Number(minutes) || 0;
+    sleepSelectedMins = mins;
+
+    document.querySelectorAll("#sleepChipsRow [data-sleep]").forEach((b) => {
+      b.classList.toggle("active", Number(b.dataset.sleep) === mins);
+    });
+
+    const sleepOpt = SLEEP_OPTIONS.find((o) => Number(o.id) === mins) || SLEEP_OPTIONS[0];
+    const lblSleep = document.getElementById("lblSleepSetting");
+    if (lblSleep) lblSleep.textContent = sleepOpt.label;
+
     if (mins <= 0) {
       sleepRemainingSec = 0;
       updateSleepUI();
@@ -1314,17 +1362,19 @@
 
     sleepRemainingSec = mins * 60;
     updateSleepUI();
-    showToast(`Audio akan berhenti dalam ${mins} menit`);
+    showToast(`Audio berhenti otomatis dalam ${mins} menit`);
 
     sleepIntervalId = setInterval(() => {
       sleepRemainingSec -= 1;
       if (sleepRemainingSec <= 0) {
         clearInterval(sleepIntervalId);
         sleepRemainingSec = 0;
+        sleepSelectedMins = 0;
         audio.pause();
         setAmbientMode("off", false);
         stopStorySpeech();
         updateSleepUI();
+        if (lblSleep) lblSleep.textContent = "Mati";
         showToast("Waktu tidur selesai, audio dihentikan");
       } else {
         updateSleepUI();
@@ -1347,15 +1397,15 @@
     } else {
       backdrop.style.backgroundImage = theme.fallbackBg;
     }
-    const sel = document.getElementById("selectThemeSetting");
-    if (sel) sel.value = theme.id;
+    const lblTheme = document.getElementById("lblThemeSetting");
+    if (lblTheme) lblTheme.textContent = theme.name;
   }
 
   function renderSleepAndThemePanel() {
     updateSleepUI();
     const themeRow = document.getElementById("themeChipsRow");
     themeRow.innerHTML = THEMES.map((t) => `
-      <button class="ambient-chip ${state.themeId === t.id ? "active" : ""}" data-theme-pick="${t.id}" type="button">
+      <button class="lg-btn lg-btn-xs np-option-chip lg-pressable ${state.themeId === t.id ? "active" : ""}" data-theme-pick="${t.id}" type="button">
         <span>${escapeHtml(t.name)}</span>
       </button>
     `).join("");
@@ -1370,12 +1420,15 @@
     });
   }
 
-  // ==================== LIQUID GLASS MODALS ====================
+  // ==================== PROPORTIONAL LIQUID GLASS MODALS & PICKERS ====================
   function openModal(html) {
     const bd = document.getElementById("modalBackdrop");
     const card = document.getElementById("modalCard");
     card.innerHTML = html;
     bd.hidden = false;
+    card.querySelectorAll("[data-close-modal]").forEach((b) => {
+      b.onclick = closeModal;
+    });
     syncStageDepth();
   }
 
@@ -1384,11 +1437,54 @@
     syncStageDepth();
   }
 
+  // Neat iOS Liquid Glass Action Picker for Setelan
+  function openLiquidPicker(title, subtitle, items, selectedId, onPick) {
+    openModal(`
+      <div class="modal-header-bar">
+        <div>
+          <h3 class="modal-title">${escapeHtml(title)}</h3>
+          <p class="modal-sub">${escapeHtml(subtitle)}</p>
+        </div>
+        <button class="lg-orb-btn xs-orb lg-pressable" data-close-modal type="button" aria-label="Tutup">${ICONS.close}</button>
+      </div>
+      <div class="modal-scroll-list">
+        ${items.map((it) => {
+          const isSel = String(it.id) === String(selectedId);
+          return `
+            <button class="action-menu-btn lg-pressable ${isSel ? "selected" : ""}" data-pick-val="${escapeHtml(it.id)}" type="button">
+              <div class="action-left">
+                ${it.iconSvg ? `<span class="lg-mini-orb">${it.iconSvg}</span>` : ""}
+                <div class="action-text-wrap">
+                  <div class="action-main-lbl">${escapeHtml(it.label)}</div>
+                  ${it.desc ? `<div class="action-sub-lbl">${escapeHtml(it.desc)}</div>` : ""}
+                </div>
+              </div>
+              <span style="color:#93c5fd;">${isSel ? ICONS.check : ""}</span>
+            </button>
+          `;
+        }).join("")}
+      </div>
+    `);
+
+    document.querySelectorAll("[data-pick-val]").forEach((btn) => {
+      btn.onclick = () => {
+        const val = btn.dataset.pickVal;
+        closeModal();
+        onPick(val);
+      };
+    });
+  }
+
   function showStatsModal() {
     const mins = Math.max(1, Math.round((state.stats.secondsListened || 0) / 60));
     openModal(`
-      <h3 class="modal-title">Statistik Tilawah Anda</h3>
-      <p class="modal-sub">Semua fitur aktif gratis tanpa batasan Pro</p>
+      <div class="modal-header-bar">
+        <div>
+          <h3 class="modal-title">Statistik Tilawah Anda</h3>
+          <p class="modal-sub">Semua fitur terbuka gratis tanpa Pro</p>
+        </div>
+        <button class="lg-orb-btn xs-orb lg-pressable" data-close-modal type="button" aria-label="Tutup">${ICONS.close}</button>
+      </div>
       <div class="stats-grid">
         <div class="stat-box">
           <div class="stat-val">${mins} mnt</div>
@@ -1407,9 +1503,8 @@
           <div class="stat-lbl">Surah Disukai</div>
         </div>
       </div>
-      <button class="lg-pearl-btn lg-pressable" style="width:100%;justify-content:center;" id="btnCloseModalInner" type="button">Tutup</button>
+      <button class="lg-btn lg-btn-luminous lg-pressable" style="width:100%;" data-close-modal type="button">Selesai</button>
     `);
-    document.getElementById("btnCloseModalInner").onclick = closeModal;
   }
 
   function showMoreActionsModal() {
@@ -1418,39 +1513,72 @@
     const mp3Url = getAudioUrl(qari, surah.n, usedBackupServer);
 
     openModal(`
-      <h3 class="modal-title">${escapeHtml(surah.latin)} (${surah.ar})</h3>
-      <p class="modal-sub">${escapeHtml(qari.name)} • ${surah.ayat} Ayat</p>
+      <div class="modal-header-bar">
+        <div>
+          <h3 class="modal-title">${escapeHtml(surah.latin)} (${surah.ar})</h3>
+          <p class="modal-sub">${escapeHtml(qari.name)} • ${surah.ayat} Ayat</p>
+        </div>
+        <button class="lg-orb-btn xs-orb lg-pressable" data-close-modal type="button" aria-label="Tutup">${ICONS.close}</button>
+      </div>
       <div class="action-menu-list">
-        <a class="action-menu-btn" href="${mp3Url}" download="${pad3(surah.n)}-${surah.latin}-${qari.id}.mp3" target="_blank" rel="noopener" style="text-decoration:none;color:#fff;">
-          <span style="display:inline-flex;align-items:center;gap:10px;">${ICONS.download}<span>Unduh Audio MP3 (Gratis)</span></span>
-          <span class="lg-badge-pill">MP3</span>
+        <a class="action-menu-btn lg-pressable" href="${mp3Url}" download="${pad3(surah.n)}-${surah.latin}-${qari.id}.mp3" target="_blank" rel="noopener">
+          <div class="action-left">
+            <span class="lg-mini-orb">${ICONS.download}</span>
+            <div class="action-text-wrap">
+              <div class="action-main-lbl">Unduh Audio MP3</div>
+              <div class="action-sub-lbl">Simpan berkas murattal gratis</div>
+            </div>
+          </div>
+          <span class="lg-tag-pill">MP3</span>
         </a>
-        <button class="action-menu-btn" id="actSwitchQari" type="button">
-          <span style="display:inline-flex;align-items:center;gap:10px;">${ICONS.mic}<span>Ganti Qari untuk Surah Ini</span></span>
-          <span>›</span>
+        <button class="action-menu-btn lg-pressable" id="actSwitchQari" type="button">
+          <div class="action-left">
+            <span class="lg-mini-orb">${ICONS.mic}</span>
+            <div class="action-text-wrap">
+              <div class="action-main-lbl">Ganti Qari Surah Ini</div>
+              <div class="action-sub-lbl">Pilih dari 15 Qari dunia</div>
+            </div>
+          </div>
+          <span class="lg-mini-orb">${ICONS.chevronRight}</span>
         </button>
-        <button class="action-menu-btn" id="actAddToPlaylist" type="button">
-          <span style="display:inline-flex;align-items:center;gap:10px;">${ICONS.plus}<span>Tambah ke Daftar Putar Saya</span></span>
-          <span>›</span>
-        </button>
-        <button class="action-menu-btn" id="actCloseMenu" type="button" style="justify-content:center;color:rgba(255,255,255,0.65);">
-          <span>Batal</span>
+        <button class="action-menu-btn lg-pressable" id="actAddToPlaylist" type="button">
+          <div class="action-left">
+            <span class="lg-mini-orb">${ICONS.plus}</span>
+            <div class="action-text-wrap">
+              <div class="action-main-lbl">Simpan ke Koleksi Saya</div>
+              <div class="action-sub-lbl">Tambahkan ke daftar putar pribadi</div>
+            </div>
+          </div>
+          <span class="lg-mini-orb">${ICONS.chevronRight}</span>
         </button>
       </div>
     `);
 
-    document.getElementById("actCloseMenu").onclick = closeModal;
     document.getElementById("actSwitchQari").onclick = () => {
       openModal(`
-        <h3 class="modal-title">Pilih Qari (${escapeHtml(surah.latin)})</h3>
-        <p class="modal-sub">Semua 15 Qari terbuka gratis</p>
-        <div style="max-height:320px;overflow-y:auto;display:flex;flex-direction:column;gap:7px;">
-          ${QARIS.map((q) => `
-            <button class="action-menu-btn" data-pick-qari="${q.id}" type="button">
-              <span>${escapeHtml(q.name)}</span>
-              <span>${q.id === state.currentQariId ? "✓" : ""}</span>
-            </button>
-          `).join("")}
+        <div class="modal-header-bar">
+          <div>
+            <h3 class="modal-title">Pilih Qari (${escapeHtml(surah.latin)})</h3>
+            <p class="modal-sub">15 Qari lengkap tanpa kunci Pro</p>
+          </div>
+          <button class="lg-orb-btn xs-orb lg-pressable" data-close-modal type="button" aria-label="Tutup">${ICONS.close}</button>
+        </div>
+        <div class="modal-scroll-list">
+          ${QARIS.map((q) => {
+            const isCur = q.id === state.currentQariId;
+            return `
+              <button class="action-menu-btn lg-pressable ${isCur ? "selected" : ""}" data-pick-qari="${q.id}" type="button">
+                <div class="action-left">
+                  <img src="${q.avatar}" alt="${escapeHtml(q.name)}" class="action-qari-thumb" loading="lazy" />
+                  <div class="action-text-wrap">
+                    <div class="action-main-lbl">${escapeHtml(q.name)}</div>
+                    <div class="action-sub-lbl">${escapeHtml(q.origin)}</div>
+                  </div>
+                </div>
+                <span style="color:#93c5fd;">${isCur ? ICONS.check : ""}</span>
+              </button>
+            `;
+          }).join("")}
         </div>
       `);
       document.querySelectorAll("[data-pick-qari]").forEach((b) => {
@@ -1468,16 +1596,27 @@
         return;
       }
       openModal(`
-        <h3 class="modal-title">Simpan ke Koleksi Saya</h3>
-        <p class="modal-sub">Pilih daftar putar tujuan</p>
-        <div class="action-menu-list">
+        <div class="modal-header-bar">
+          <div>
+            <h3 class="modal-title">Simpan ke Koleksi Saya</h3>
+            <p class="modal-sub">Pilih daftar putar tujuan</p>
+          </div>
+          <button class="lg-orb-btn xs-orb lg-pressable" data-close-modal type="button" aria-label="Tutup">${ICONS.close}</button>
+        </div>
+        <div class="modal-scroll-list">
           ${state.customPlaylists.map((pl) => `
-            <button class="action-menu-btn" data-add-pl="${pl.id}" type="button">
-              <span>${escapeHtml(pl.title)}</span>
-              <span class="lg-badge-pill">${pl.surahs.length} surah</span>
+            <button class="action-menu-btn lg-pressable" data-add-pl="${pl.id}" type="button">
+              <div class="action-left">
+                <span class="lg-mini-orb">${ICONS.music}</span>
+                <div class="action-text-wrap">
+                  <div class="action-main-lbl">${escapeHtml(pl.title)}</div>
+                  <div class="action-sub-lbl">${pl.surahs.length} surah tersimpan</div>
+                </div>
+              </div>
+              <span class="lg-mini-orb">${ICONS.plus}</span>
             </button>
           `).join("")}
-          <button class="action-menu-btn" id="btnNewPlInline" type="button">
+          <button class="lg-btn lg-btn-luminous lg-pressable" style="width:100%;margin-top:4px;" id="btnNewPlInline" type="button">
             <span>+ Buat Daftar Putar Baru</span>
           </button>
         </div>
@@ -1500,17 +1639,21 @@
 
   function showCreatePlaylistModal(initialSurahNum) {
     openModal(`
-      <h3 class="modal-title">Buat Daftar Putar Baru</h3>
-      <p class="modal-sub">Susun surah favorit sesuai waktu tilawah Anda</p>
+      <div class="modal-header-bar">
+        <div>
+          <h3 class="modal-title">Buat Daftar Putar Baru</h3>
+          <p class="modal-sub">Susun surah favorit sesuai waktu tilawah Anda</p>
+        </div>
+        <button class="lg-orb-btn xs-orb lg-pressable" data-close-modal type="button" aria-label="Tutup">${ICONS.close}</button>
+      </div>
       <input type="text" id="newPlaylistNameInput" class="modal-input" placeholder="Contoh: Murajaah Subuh" maxlength="40" />
       <div style="display:flex;gap:10px;">
-        <button class="lg-pill-btn lg-pressable" style="flex:1;" id="btnCancelPl" type="button">Batal</button>
-        <button class="lg-pearl-btn lg-pressable" style="flex:1;justify-content:center;" id="btnSavePl" type="button">Simpan</button>
+        <button class="lg-btn lg-pressable" style="flex:1;" data-close-modal type="button">Batal</button>
+        <button class="lg-btn lg-btn-luminous lg-pressable" style="flex:1;" id="btnSavePl" type="button">Simpan</button>
       </div>
     `);
     const inp = document.getElementById("newPlaylistNameInput");
     setTimeout(() => inp.focus(), 60);
-    document.getElementById("btnCancelPl").onclick = closeModal;
     document.getElementById("btnSavePl").onclick = () => {
       const name = inp.value.trim();
       if (!name) {
@@ -1542,14 +1685,13 @@
       const dist = Math.abs(nextIdx - currentTabIndex);
       glider.style.setProperty("--nav-idx", nextIdx);
       if (dist > 0) {
-        // Elastic iOS 26 liquid droplet stretch during glide
-        glider.style.setProperty("--glider-scale-x", "1.14");
-        glider.style.setProperty("--glider-scale-y", "0.92");
+        glider.style.setProperty("--glider-scale-x", "1.1");
+        glider.style.setProperty("--glider-scale-y", "0.94");
         clearTimeout(gliderResetTimer);
         gliderResetTimer = setTimeout(() => {
           glider.style.setProperty("--glider-scale-x", "1");
           glider.style.setProperty("--glider-scale-y", "1");
-        }, 210);
+        }, 200);
       }
       currentTabIndex = nextIdx;
     }
@@ -1575,24 +1717,73 @@
     syncStageDepth();
   }
 
-  function initSettingsSelectors() {
-    const ambSel = document.getElementById("selectAmbientSetting");
-    ambSel.innerHTML = AMBIENT_MODES.map((m) => `<option value="${m.id}">${escapeHtml(m.label)}</option>`).join("");
-    ambSel.value = state.ambientMode;
-    ambSel.addEventListener("change", (e) => setAmbientMode(e.target.value, true));
+  function initSettingsControls() {
+    // Sync initial picker labels
+    const curAmb = AMBIENT_MODES.find((m) => m.id === state.ambientMode) || AMBIENT_MODES[0];
+    document.getElementById("lblAmbientSetting").textContent = curAmb.label;
 
-    const themeSel = document.getElementById("selectThemeSetting");
-    themeSel.innerHTML = THEMES.map((t) => `<option value="${t.id}">${escapeHtml(t.name)}</option>`).join("");
-    themeSel.value = state.themeId;
-    themeSel.addEventListener("change", (e) => {
-      state.themeId = e.target.value;
-      saveState();
-      applyPlayerTheme();
-      showToast("Tema latar pemutar diperbarui");
+    const curTheme = THEMES.find((t) => t.id === state.themeId) || THEMES[0];
+    document.getElementById("lblThemeSetting").textContent = curTheme.name;
+
+    const curSize = ARAB_SIZE_OPTIONS.find((s) => s.id === state.arabFontSize) || ARAB_SIZE_OPTIONS[1];
+    document.getElementById("lblArabSize").textContent = curSize.label;
+
+    document.getElementById("btnPickAmbientSetting").addEventListener("click", () => {
+      openLiquidPicker(
+        "Suara Alam Latar",
+        "Pilih suasana pendamping tilawah",
+        AMBIENT_MODES.map((m) => ({
+          id: m.id,
+          label: m.label,
+          desc: m.desc,
+          iconSvg: AMBIENT_SVGS[m.id]
+        })),
+        state.ambientMode,
+        (val) => setAmbientMode(val, true)
+      );
     });
 
-    const sleepSel = document.getElementById("selectSleepSetting");
-    sleepSel.addEventListener("change", (e) => setSleepTimer(Number(e.target.value)));
+    document.getElementById("btnPickSleepSetting").addEventListener("click", () => {
+      openLiquidPicker(
+        "Pengatur Waktu Tidur",
+        "Hentikan tilawah & suara alam secara otomatis",
+        SLEEP_OPTIONS,
+        String(sleepSelectedMins),
+        (val) => setSleepTimer(Number(val))
+      );
+    });
+
+    document.getElementById("btnPickThemeSetting").addEventListener("click", () => {
+      openLiquidPicker(
+        "Tema Latar Pemutar",
+        "Pilih pemandangan layar putar penuh",
+        THEMES.map((t) => ({ id: t.id, label: t.name, desc: "Latar atmosferik kualitas tinggi" })),
+        state.themeId,
+        (val) => {
+          state.themeId = val;
+          saveState();
+          applyPlayerTheme();
+          showToast("Tema latar diperbarui");
+        }
+      );
+    });
+
+    document.getElementById("btnPickArabSize").addEventListener("click", () => {
+      openLiquidPicker(
+        "Ukuran Huruf Arab",
+        "Sesuaikan tampilan teks mushaf (ق)",
+        ARAB_SIZE_OPTIONS,
+        state.arabFontSize || "28px",
+        (val) => {
+          state.arabFontSize = val;
+          const found = ARAB_SIZE_OPTIONS.find((x) => x.id === val) || ARAB_SIZE_OPTIONS[1];
+          document.getElementById("lblArabSize").textContent = found.label;
+          saveState();
+          if (activeNpPanel === "mushaf") renderMushafForCurrentSurah();
+          showToast(`Ukuran huruf Arab: ${found.label}`);
+        }
+      );
+    });
 
     const autoNextEl = document.getElementById("toggleAutoNext");
     autoNextEl.checked = !!state.autoNext;
@@ -1616,17 +1807,8 @@
       saveState();
       if (activeNpPanel === "mushaf") renderMushafForCurrentSurah();
     });
-
-    const sizeEl = document.getElementById("selectArabSize");
-    sizeEl.value = state.arabFontSize || "30px";
-    sizeEl.addEventListener("change", (e) => {
-      state.arabFontSize = e.target.value;
-      saveState();
-      if (activeNpPanel === "mushaf") renderMushafForCurrentSurah();
-    });
   }
 
-  // ==================== POINTER SPECULAR LIGHT TRACKING & DRAG PHYSICS ====================
   function initLiquidPointerPhysics() {
     document.addEventListener("pointerdown", (e) => {
       const target = e.target.closest(".lg-pressable");
@@ -1644,7 +1826,6 @@
       target.style.setProperty("--ry", `${e.clientY - rect.top}px`);
     }, { passive: true });
 
-    // Interactive 1:1 finger drag-to-minimize on Now Playing grabber/header
     const npSheet = document.getElementById("nowPlayingSheet");
     const grabber = document.getElementById("btnMinimizePlayer");
     let dragStartY = 0;
@@ -1741,6 +1922,10 @@
     });
     document.getElementById("btnPlayerThemeQuick").addEventListener("click", () => toggleNpPanel("sleep"));
 
+    document.querySelectorAll("[data-close-np-panel]").forEach((btn) => {
+      btn.addEventListener("click", () => toggleNpPanel(activeNpPanel));
+    });
+
     document.getElementById("btnMainPlay").addEventListener("click", togglePlayPause);
     document.getElementById("btnPrevSurah").addEventListener("click", playPrevSurah);
     document.getElementById("btnNextSurah").addEventListener("click", playNextSurah);
@@ -1791,6 +1976,7 @@
     const seekEl = document.getElementById("npSeekSlider");
     seekEl.addEventListener("input", () => {
       isSeeking = true;
+      updateRangeFill(seekEl);
       const dur = audio.duration || 0;
       if (dur > 0) {
         const preview = (Number(seekEl.value) / 1000) * dur;
@@ -1803,6 +1989,7 @@
       if (dur > 0) {
         audio.currentTime = (Number(seekEl.value) / 1000) * dur;
       }
+      updateRangeFill(seekEl);
       isSeeking = false;
     });
 
@@ -1834,21 +2021,20 @@
     document.getElementById("qariVolSlider").addEventListener("input", (e) => {
       state.qariVolume = Number(e.target.value) / 100;
       audio.volume = state.qariVolume;
+      updateRangeFill(e.target);
       document.getElementById("qariVolValue").textContent = `${e.target.value}%`;
       saveState();
     });
     document.getElementById("ambientVolSlider").addEventListener("input", (e) => {
       state.ambientVolume = Number(e.target.value) / 100;
       AmbientEngine.setVolume(state.ambientVolume);
+      updateRangeFill(e.target);
       document.getElementById("ambientVolValue").textContent = `${e.target.value}%`;
       saveState();
     });
 
     document.querySelectorAll("#sleepChipsRow [data-sleep]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#sleepChipsRow [data-sleep]").forEach((b) => b.classList.toggle("active", b === btn));
-        setSleepTimer(Number(btn.dataset.sleep));
-      });
+      btn.addEventListener("click", () => setSleepTimer(Number(btn.dataset.sleep)));
     });
 
     document.getElementById("btnCloseDetailSheet").addEventListener("click", () => {
@@ -1866,16 +2052,29 @@
   }
 
   function init() {
+    // Initialize top-left ambient pill icon immediately
+    document.getElementById("ambientPillIcon").innerHTML = AMBIENT_SVGS.rain;
+    if (state.ambientMode !== "off") {
+      const m = AMBIENT_MODES.find((x) => x.id === state.ambientMode) || AMBIENT_MODES[1];
+      document.getElementById("btnAmbientPill").classList.add("active-ambient");
+      document.getElementById("ambientPillIcon").innerHTML = AMBIENT_SVGS[state.ambientMode] || AMBIENT_SVGS.rain;
+      document.getElementById("ambientPillLabel").textContent = m.pillLabel;
+    }
+
     renderStoriesCarousel();
     renderQariCircles();
     renderQuickSurahs();
     renderAllQarisList("");
     renderPlaylistsTab();
     renderGlobalSearch();
-    initSettingsSelectors();
+    initSettingsControls();
     applyPlayerTheme();
     wireEvents();
     initLiquidPointerPhysics();
+
+    updateRangeFill(document.getElementById("npSeekSlider"));
+    updateRangeFill(document.getElementById("qariVolSlider"));
+    updateRangeFill(document.getElementById("ambientVolSlider"));
 
     loadCurrentTrack(false);
 
